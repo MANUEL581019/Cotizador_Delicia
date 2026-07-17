@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotizador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="encabezado"></header>
+
+  <main class="contenedor">
+    <h1>Bienvenido a cotizador</h1>
+
+     <section class="formulario">
+        <div class="campo-receta">
+        <input type="text" id="nombre-receta" placeholder="Ingrese nombre de la receta">
+        </div>
+      <div class="encabezado-tabla">
+        <span>INGREDIENTE</span>
+      <!--<span>UNIDAD</span>-->
+        <span>Cantidad </span>
+        <span>PRECIO</span>
+        <span>Cantidad de receta </span>
+        <span>TOTAL</span>
+      </div>
+
+      <div class="filas" id="filas">
+        <div class="fila">
+          <!-- 🔹 Input con datalist -->
+          <input type="text" list="lista-ingredientes" class="input-nombre" placeholder="Ingrediente">
+          <!--<input type="text" class="input-unidad" placeholder="kg">-->
+          <input type="number" class="input-cantidad" placeholder="1">
+          <input type="number" class="input-precio" placeholder="Precio">
+          <input type="number" class="input-cantidad-receta" placeholder="Cantidad de receta">
+          <input type="number" class="input-total" placeholder="Total">
+        </div>
+      </div>
+
+
+    <datalist id="lista-ingredientes">
+      <option value="Aceite">
+      <option value="Aceite de oliva">
+      <option value="Aceituna negra">
+      <option value="Agua">
+      <option value="Agua mineral">
+      <option value="Ajo">
+      <option value="Ajonjoli">
+      <option value="Albahaca">
+      <option value="Almendra entera">
+      <option value="Almendra fileteada">
+      <option value="Almendra polvo">
+      <option value="Amaranto">
+      <option value="Anis">
+    </datalist>
+
+      <button class="btn-agregar">+ AGREGAR INGREDIENTE</button>
+    </section>
+
+    <section class="resumen">
+      
+  <div class="resumen-contenedor">
+    <div class="lado-izquierdo">
+      <label>Ingrese piezas</label>
+      <input type="number" placeholder="Ingrese cantidad de piezas">
+    </div>
+
+    <div class="lado-derecho">
+      <p>Costo de receta: </p>
+      <p>Precio sugerido de venta:</p>
+      <button class="btn-pdf">Generar pdf</button>
+    </div>
+  </div>
+</section>
+    </section>
+  </main>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
