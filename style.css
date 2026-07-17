@@ -1,127 +1,153 @@
+/* 🔹 Estilo general */
 body {
   font-family: Arial, sans-serif;
-  background-color: #fff;
+  background-color: #fff8e1; /* tono cálido */
   margin: 0;
   padding: 0;
+  color: #333;
 }
 
+/* Encabezado superior */
 .encabezado {
   background-color: #f59e0b;
   height: 80px;
 }
 
+/* Contenedor principal */
 .contenedor {
   text-align: center;
   margin: 30px auto;
-  width: 80%;
+  width: 90%;
+  max-width: 900px;
 }
 
+/* Título */
 h1 {
   margin-bottom: 20px;
+  font-size: 28px;
 }
 
+/* 🔹 Bloque del formulario */
 .formulario {
   background-color: #fde68a;
   padding: 20px;
-  border-radius: 8px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 
+/* Encabezado de tabla */
 .encabezado-tabla {
   display: flex;
   justify-content: space-around;
   font-weight: bold;
+  background-color: #fcd34d;
+  padding: 10px;
+  border-radius: 8px;
   margin-bottom: 10px;
 }
-.campo-receta {
-  margin-bottom: 20px;
-  text-align: center; /* 🔹 Centra el contenido */
-}
 
-.campo-receta label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
-
-.campo-receta input {
-  width: 60%;            /* 🔹 Más ancho para que luzca centrado */
-  max-width: 400px;      /* 🔹 Límite para que no se extienda demasiado */
-  padding: 10px;
-  border: 0px solid;
-  border-radius: 8px;
-  text-align: center;    /* 🔹 Texto dentro del input también centrado */
-  font-size: 16px;
-}
-
+/* Filas */
 .filas {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  
-
+  gap: 10px;
 }
 
 .fila {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 5px;
-  
+  background-color: #fff;
+  border: 1px solid #fbbf24;
+  border-radius: 8px;
+  padding: 10px;
 }
 
 .fila input {
-  width: 100px;
-  padding: 5px;
-  border-radius: 8px;
-  border: 0px solid;
+  width: 120px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  text-align: center;
 }
 
-.btn-agregar {
-  background-color: #fbbf24;
+/* Botones */
+.btn-agregar,
+.btn-pdf {
+  background-color: #f59e0b;
+  color: #fff;
   border: none;
   padding: 10px 20px;
-  cursor: pointer;
   font-weight: bold;
-  border-radius: 5px;
-  margin-top: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
 }
+
+.btn-agregar:hover,
+.btn-pdf:hover {
+  background-color: #d97706;
+}
+
+/* 🔹 Sección resumen */
 .resumen {
   background-color: #fcd34d;
   margin-top: 20px;
   padding: 20px;
-  border-radius: 8px;
+  border-radius: 12px;
   border: 1px solid #d97706;
 }
 
 .resumen-contenedor {
   display: flex;
-  justify-content: space-between; /* 🔹 Divide en dos columnas */
+  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
 }
 
 .lado-izquierdo,
 .lado-derecho {
-  flex: 1; /* 🔹 Cada lado ocupa la mitad */
+  flex: 1;
   text-align: center;
-  background-color: transparent; /* 🔹 Sin color de fondo */
   padding: 10px;
 }
 
-.lado-izquierdo input {
-  width: 150px;
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  box-shadow: none;
-}
+/* 🔹 Responsivo para teléfono */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 22px;
+  }
 
-.btn-pdf {
-  background-color: #fbbf24;
-  border: none;
-  padding: 10px 20px;
-  cursor: pointer;
-  font-weight: bold;
-  border-radius: 5px;
-  margin-top: 10px;
+  .encabezado-tabla {
+    font-size: 13px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .fila {
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: #fff8e1;
+  }
+
+  .fila input {
+    width: 90%;
+    margin: 5px 0;
+  }
+
+  .btn-agregar,
+  .btn-pdf {
+    width: 100%;
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .resumen-contenedor {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lado-izquierdo input {
+    width: 90%;
+  }
 }
