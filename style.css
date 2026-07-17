@@ -34,6 +34,24 @@ h1 {
   border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
+.campo-receta{
+  
+  text-align: center;
+  margin-bottom: 10px;
+  border-radius: 10%;
+
+}
+.campo-receta input {
+  width: 60%;
+  max-width: 400px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-align: center; /* 🔹 Centra el texto dentro del input */
+  font-size: 16px;
+  font-weight: bold; /* opcional: hace que el texto se vea más destacado */
+  color: #333;}
+
 
 /* Encabezado de tabla */
 .encabezado-tabla {
@@ -105,7 +123,29 @@ h1 {
   flex-wrap: wrap;
 }
 
-.lado-izquierdo,
+.lado-izquierdo{
+  flex: 1;
+  text-align: center;
+}
+
+.lado-izquierdo input{
+  text-align: center;
+  border-radius: 4%;
+  border: #fff8e1;
+
+}
+/* 🔹 Inputs dentro de resumen */
+.resumen input {
+  width: 150px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  background-color: #fff; /* igual que los inputs del formulario */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
 .lado-derecho {
   flex: 1;
   text-align: center;
