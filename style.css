@@ -91,7 +91,7 @@ h1 {
 
 /* Botones */
 .btn-agregar,
-.btn-pdf {
+.btn-cotizacion {
   background-color: #f59e0b;
   color: #fff;
   border: none;
@@ -152,6 +152,98 @@ h1 {
   padding: 10px;
 }
 
+/* 🔹 Sección de resultados */
+.resultados {
+  background-color: #fde68a; /* tono beige suave */
+  border-top: 8px ; /* franja superior naranja */
+  padding: 40px 20px;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* 🔹 Título principal */
+.resultados h2 {
+  font-size: 1.8em;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #2d2d2d;
+}
+
+/* 🔹 Lista de ingredientes */
+.lista-resultados {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 30px;
+  max-width: 400px;
+  text-align: left;
+  font-size: 1.1em;
+  color: #444;
+}
+
+.lista-resultados li {
+  background-color: #fff8dc;
+  border: 1px solid #fbbf24;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* 🔹 Resumen final */
+.resumen-final {
+  background-color: #fff8dc;
+  border: 1px solid #fbbf24;
+  border-radius: 8px;
+  padding: 20px;
+  display: inline-block;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.resumen-final p {
+  font-size: 1.1em;
+  margin: 8px 0;
+  color: #333;
+}
+
+/* 🔹 Botón volver (opcional) */
+.btn-volver {
+  background-color: #f59e0b;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.btn-volver:hover {
+  background-color: #d97706;
+}
+
+.btn-pdf {
+  background-color: #f59e0b;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-pdf:hover {
+  background-color: #d97706;
+}
+
+
+
 /* 🔹 Responsivo para teléfono */
 @media (max-width: 768px) {
   h1 {
@@ -176,7 +268,7 @@ h1 {
   }
 
   .btn-agregar,
-  .btn-pdf {
+  .btn-cotizacion {
     width: 100%;
     font-size: 16px;
     padding: 12px;
@@ -189,5 +281,43 @@ h1 {
 
   .lado-izquierdo input {
     width: 90%;
+  }
+}
+
+/* 🔹 Ajustes para pantallas pequeñas */
+@media (max-width: 600px) {
+  .resumen-final {
+    display: block;           /* ocupa todo el ancho */
+    width: 90%;               /* margen lateral cómodo */
+    margin: 10px auto;        /* centrado */
+    padding: 15px;            /* menos espacio interno */
+    font-size: 1em;           /* texto más compacto */
+    box-shadow: none;         /* sin sombra para ligereza */
+    border-radius: 6px;
+  }
+
+  .resumen-final p {
+    text-align: center;       /* centrado en móvil */
+    margin: 6px 0;
+    line-height: 1.4;
+  }
+
+  .lista-resultados {
+    width: 90%;
+    margin: 0 auto 15px;
+    font-size: 0.95em;
+  }
+
+  .lista-resultados li {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    font-size: 0.95em;
+  }
+
+  .resultados h2 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    text-align: center;
   }
 }
