@@ -357,20 +357,38 @@ btnCotizacion.addEventListener("click", () => {
 
   // 🔹 Evento para generar PDF
   botonPDF.addEventListener("click", () => {
-    const nombreArchivo = nombreReceta || "cotizacion";
-    html2canvas(resultados, { scale: 2 }).then(canvas => {
-      const imgData = canvas.toDataURL("image/png");
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF("p", "mm", "letter"); // tamaño carta
+  const nombreArchivo = nombreReceta || "cotizacion";
+  const elemento = resultados;
 
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const imgWidth = pageWidth - 20;
-      const imgHeight = canvas.height * imgWidth / canvas.width;
+  html2canvas(elemento, { scale: 2 }).then(canvas => {
+    const imgData = canvas.toDataURL("image/png");
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "letter"); // 🔹 tamaño carta
 
-      pdf.addImage(imgData, "PNG", 10, 10, imgWidth, imgHeight);
-      pdf.save(`${nombreArchivo}.pdf`);
-    }).catch(err => console.error("Error al generar PDF:", err));
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const imgWidth = pageWidth - 20;
+    const imgHeight = canvas.height * imgWidth / canvas.width;
+
+    let position = 10;
+    let heightLeft = imgHeight;
+
+    // 🔹 Agregar imagen en varias páginas si excede el tamaño carta
+    pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
+    heightLeft -= pageHeight;
+
+    while (heightLeft > 0) {
+      position = heightLeft - imgHeight;
+      pdf.addPage();
+      pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+    }
+
+    pdf.save(`${nombreArchivo}.pdf`);
+  }).catch(err => {
+    console.error("Error al generar PDF:", err);
   });
+});
 
   resultados.appendChild(resumenFinal);
   main.appendChild(resultados);

@@ -332,3 +332,10 @@ h1 {
     text-align: center;
   }
 }
+@media (max-width: 600px) {
+  .resultados {
+    width: 100%;
+    padding: 10px;
+    font-size: 0.95em;
+  }
+}
